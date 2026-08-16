@@ -25,6 +25,7 @@ public sealed partial class MediaControlsExtensionCommandsProvider : CommandProv
     private readonly MediaControlsExtensionPage _mediaControlsBand;
     private readonly CommandItem _mediaControlsBandItem;
     private readonly VolumeDockBand _volumeDockBand;
+    private readonly VisualizerDockBand _visualizerDockBand = new();
     private readonly ToggleMuteCommandItem _toggleMuteCommandItem;
     private readonly CurrentSessionNavigationCommandItem[] _trackNavigationCommands;
     private readonly CommandItem[] _volumeCommands;
@@ -265,8 +266,8 @@ public sealed partial class MediaControlsExtensionCommandsProvider : CommandProv
         this._volumeDockBand.UpdateAdjustmentCommandsVisibility(
             this._settingsManager.ShowVolumeAdjustmentCommandsInDockBand);
         this._bands = this._settingsManager.EnableVolumeControls
-            ? [this._mediaControlsBandItem, this._volumeDockBand]
-            : [this._mediaControlsBandItem];
+            ? [this._mediaControlsBandItem, this._volumeDockBand, this._visualizerDockBand]
+            : [this._mediaControlsBandItem, this._visualizerDockBand];
     }
 
     public override ICommandItem[] TopLevelCommands() => this._commands;
@@ -304,6 +305,7 @@ public sealed partial class MediaControlsExtensionCommandsProvider : CommandProv
             this._mediaControlsExtensionPage.Dispose();
             this._mediaControlsBand.Dispose();
             this._volumeDockBand.Dispose();
+            this._visualizerDockBand.Dispose();
             ((IDisposable)this._nowPlayingItem).Dispose();
             this._metadataPages.Dispose();
             this._mediaSessionViewModels.Dispose();
